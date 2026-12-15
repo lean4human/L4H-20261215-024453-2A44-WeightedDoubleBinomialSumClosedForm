@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-024453-2A44-WeightedDoubleBinomialSumClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f90905b5ad70aed5299514bae13eeb2319e3ee9fdc381fd7c78dd340a67b10dc",
+      "source": {
+        "revision": "5f8c2798eb386958e01799f62d7e80995326c00f",
+        "path": "README.md",
+        "sha256": "d9cfe8e139b7106a055247b28c10ccb1999ab3abcf682f5a0db3cb9f4fe8c722",
+        "authors": [
+          "Richard P. Brent",
+          "Hideyuki Ohtsuka",
+          "Judy-anne H. Osborn",
+          "Helmut Prodinger"
+        ],
+        "locator": "arXiv:1411.1477v1, Section 5, printed p. 10, equation (5.12), with the conjectural equality sign defined in Notation on p. 3.",
+        "prior_credit": "Alin Bostan, Pierre Lairez and Bruno Salvy proved the identity in Multiple Binomial Sums, arXiv:1510.07487v1, Section 7.3.2, p. 31, entry [12, Eq. 5.12]. Brent, Ohtsuka, Osborn and Prodinger give the full identity in Journal of Integer Sequences 19 (2016), Article 16.3.7, Section 5.1, equation (30), and credit that proof in Section 5."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for every nonnegative integer $n$,\n\n$$\n\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\lvert ij(i^2-j^2)\\rvert\n= \\frac{2n^3(n-1)}{2n-1}\\binom{2n}{n}^{2}.\n$$",
+          "title": "Closed form for a centered double binomial sum with product weight",
+          "value": "The identity evaluates a weighted sum of two centered binomial coefficients as a rational factor times the square of a single central binomial coefficient."
+        },
+        "zh": {
+          "statement": "证明对每个非负整数 $n$，都有\n\n$$\n\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\lvert ij(i^2-j^2)\\rvert\n= \\frac{2n^3(n-1)}{2n-1}\\binom{2n}{n}^{2}.\n$$",
+          "title": "带乘积权重的中心二项式双和闭式",
+          "value": "该恒等式将两个中心化二项式系数的加权双和化为有理因子与单个中心二项式系数平方的乘积。"
+        }
+      }
+    }
+  }
 }
