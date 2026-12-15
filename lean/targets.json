@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f90905b5ad70aed5299514bae13eeb2319e3ee9fdc381fd7c78dd340a67b10dc",
-      "source": {
-        "revision": "5f8c2798eb386958e01799f62d7e80995326c00f",
-        "path": "README.md",
-        "sha256": "d9cfe8e139b7106a055247b28c10ccb1999ab3abcf682f5a0db3cb9f4fe8c722",
-        "authors": [
-          "Richard P. Brent",
-          "Hideyuki Ohtsuka",
-          "Judy-anne H. Osborn",
-          "Helmut Prodinger"
-        ],
-        "locator": "arXiv:1411.1477v1, Section 5, printed p. 10, equation (5.12), with the conjectural equality sign defined in Notation on p. 3.",
-        "prior_credit": "Alin Bostan, Pierre Lairez and Bruno Salvy proved the identity in Multiple Binomial Sums, arXiv:1510.07487v1, Section 7.3.2, p. 31, entry [12, Eq. 5.12]. Brent, Ohtsuka, Osborn and Prodinger give the full identity in Journal of Integer Sequences 19 (2016), Article 16.3.7, Section 5.1, equation (30), and credit that proof in Section 5."
-      },
       "reading": {
         "en": {
           "statement": "Prove that for every nonnegative integer $n$,\n\n$$\n\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n\\binom{2n}{n+i}\\binom{2n}{n+j}\\lvert ij(i^2-j^2)\\rvert\n= \\frac{2n^3(n-1)}{2n-1}\\binom{2n}{n}^{2}.\n$$",
@@ -38,7 +23,46 @@
           "title": "带乘积权重的中心二项式双和闭式",
           "value": "该恒等式将两个中心化二项式系数的加权双和化为有理因子与单个中心二项式系数平方的乘积。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 时唯一项权重为零，分母为 −1。n=1 时每项含零下标或相等的平方，分母为 1。两个实例的闭式都为零。i 或 j 到任一端点时相应系数为 1。",
+        "correspondence": {
+          "conclusion": "有理数中的双和等于有理因子 2n³(n−1)/(2n−1) 乘以中心二项式系数 C(2n,n) 的平方。",
+          "correspondence": "冻结 Target 以 ∀ n : ℕ 绑定参数，以两个整数 Icc 绑定有序对。辅助定义给出零延拓的有理二项式系数，乘积及绝对值和右侧的除法均在 ℚ 中。 https://github.com/lean4human/L4H-20261215-024453-2A44-WeightedDoubleBinomialSumClosedForm/blob/5f8c2798eb386958e01799f62d7e80995326c00f/lean/targets/proposition/Target.lean#L6-L18",
+          "definitions": "二项式下标越出 0 至上标时取零。用 b(i)=C(2n,n+i) 表示中心化的系数，其支撑为 −n 至 n。权重是整个乘积 ij(i²−j²) 的绝对值。 https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=10",
+          "hypotheses": "n 取所有非负整数。i 和 j 独立遍历闭整数区间 [−n,n]。分母 2n−1 的非零性由 n 的取值范围推出。",
+          "reviewer": "site-review-n6M1xRKWKKqxcO2gocY9ZCITK6JVcMJRsOtn8vkGZCs",
+          "scope": "审核冻结修订 1 的原题、量词、数学对应和已有书面证明归功。第 5 节相邻的其他权重及刊本提及的高维推广各有自身陈述。 https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+          "source_statement": "Brent、Ohtsuka、Osborn 和 Prodinger 在 arXiv:1411.1477v1 第 5 节印刷页与 PDF 第 10 页式 (5.12) 提出带绝对值产品权重的双和闭式。刊本第 5.1 节式 (30) 刊出完整等式。Bostan、Lairez 和 Salvy 的 arXiv:1510.07487v1 第 7.3.2 节第 31 页 [12, Eq. 5.12] 列出该等式及证明方法。 https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 BigOperators、Finset.Icc、Nat.choose、有理数运算与绝对值。书面证明说明对称性化简及递推求闭式。本次数学复核所附推导使用相邻系数恒等式和有限和换序。",
+        "domains": "n 属于 ℕ，两个独立整数下标属于 [−n,n]∩ℤ，移位后属于 [0,2n]∩ℤ。左右两式在 ℚ 中比较。",
+        "evidence": {
+          "audit_sha256": "90d1e2d2a1f951263a474dc79e81a427381c8517e0e17c86ab0f5bc5ad8f45d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9873c0169943f8fc154ddf97a141ce77504e1fa72156fcf1e2674fbaf195b795"
+        },
+        "nonvacuity": "每个 n 的求和区间至少包含 0。n=2 时 (i,j)=(2,1) 贡献 24，八个非零项共计 192，闭式同为 192。",
+        "preparer": "site-publication-5f8c2798eb386958e01799f62d7e80995326c00f",
+        "reviewer": "site-review-n6M1xRKWKKqxcO2gocY9ZCITK6JVcMJRsOtn8vkGZCs",
+        "source_sha256": "d9cfe8e139b7106a055247b28c10ccb1999ab3abcf682f5a0db3cb9f4fe8c722",
+        "target_digest": "f90905b5ad70aed5299514bae13eeb2319e3ee9fdc381fd7c78dd340a67b10dc"
+      },
+      "source": {
+        "authors": [
+          "Richard P. Brent",
+          "Hideyuki Ohtsuka",
+          "Judy-anne H. Osborn",
+          "Helmut Prodinger"
+        ],
+        "locator": "arXiv:1411.1477v1, Section 5, printed p. 10, equation (5.12), with the conjectural equality sign defined in Notation on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Alin Bostan, Pierre Lairez and Bruno Salvy proved the identity in Multiple Binomial Sums, arXiv:1510.07487v1, Section 7.3.2, p. 31, entry [12, Eq. 5.12]. Brent, Ohtsuka, Osborn and Prodinger give the full identity in Journal of Integer Sequences 19 (2016), Article 16.3.7, Section 5.1, equation (30), and credit that proof in Section 5.",
+        "revision": "5f8c2798eb386958e01799f62d7e80995326c00f",
+        "sha256": "d9cfe8e139b7106a055247b28c10ccb1999ab3abcf682f5a0db3cb9f4fe8c722"
+      },
+      "state": "ready",
+      "target_digest": "f90905b5ad70aed5299514bae13eeb2319e3ee9fdc381fd7c78dd340a67b10dc"
     }
   }
 }
