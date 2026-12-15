@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 时双和只有 (0,0)，权重为零，右边因 n³ 为零而消失。n = 1 时每对下标要么含零，要么平方相同，右边含 n−1。",
+      "clause": "nonnegative-n",
+      "conclusion": "对任意 n ≥ 0 都断言等式。若将原文按零延拓读到 n < 0，则上标 2n 为负，双和与右端的中心系数都为零，分母仍非零。非负范围覆盖全部有非零二项式支撑的情况。",
+      "definitions": "原稿 Notation 将 ℕ 定为非负整数集。Lean 的 ℕ 从 0 起，进入下标及算式时分别嵌入 ℤ 与 ℚ。",
+      "dependencies": "自然数顺序、对整数和有理数的标准嵌入，以及原稿的二项式零延拓。",
+      "hypotheses": "式 (5.12) 附近无额外成立条件。第 5 节说明的一至一百是数值检验区间。",
+      "nonvacuity": "取 n=2、(i,j)=(2,1) 时绝对值权重为 6，对双和贡献 24。",
+      "quantifiers": "外层对全部自然数 n 作全称量化。每个 n 决定这一实例的两个下标范围及同一个上标 2n。",
+      "scope_and_credit": "README 第 5 行，Target 第 12 行。取值范围依据 Brent、Ohtsuka、Osborn 和 Prodinger 的 Notation 及第 5 节原式。 https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=−n 对应下标 0，i=n 对应 2n，两个端点的系数都为 1。j 的两个端点同理。",
+      "clause": "independent-closed-ranges",
+      "conclusion": "0 ≤ n+i ≤ 2n 当且仅当 −n ≤ i ≤ n。任一下标越界都会使对应二项式系数为零，因此原文的无显式上下限双和等于两个闭区间上的有限双和。",
+      "definitions": "整数 Icc (−n) n 的成员条件为 −n ≤ i ≤ n，对 j 同样成立。",
+      "dependencies": "整数闭区间有限性、有限求和以及二项式系数的零延拓。",
+      "hypotheses": "n≥0 使下界不超过上界。原文用零延拓省略求和界。",
+      "nonvacuity": "n=2 时包含 (−2,1)、(1,−2) 以及对角点 (2,2)，双和共有 25 项。",
+      "quantifiers": "固定 n 后，每个 i 都配上相同闭区间内的每个 j，得到所有有序整数对。",
+      "scope_and_credit": "README 第 8、19 行，Target 第 13 行。两重闭区间来自原稿第 3 页的下标约定和第 10 页原式。 https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=−1 与 k=N+1 都返回零，k=0 与 k=N 都返回 1，N=0 时这两个有效边界重合。",
+      "clause": "binomial-zero-extension",
+      "conclusion": "分 k<0、0≤k≤N、k>N 三种情形，得到冻结题面要求的零、普通系数、零。题内实际下标 n+i 与 n+j 属于中间情形。",
+      "definitions": "k≥0 时 k.toNat 与 k 表示同一个非负数。Nat.choose 在下标大于上标时为零，有理数嵌入保留该值。",
+      "dependencies": "依赖整数的 toNat、自然数二项式系数和自然数到有理数的嵌入。",
+      "hypotheses": "k<0 走显式零分支，因此不会因 k.toNat 的截断而错误使用 C(N,0)。上标 2n 为自然数。",
+      "nonvacuity": "N=4 时 k=2 得 6，k=−1 与 k=5 各得 0。",
+      "quantifiers": "辅助定义对自然数 N 与整数 k 给值。目标对所有 n 只在 N=2n 使用它。",
+      "scope_and_credit": "README 第 19 行，Target 第 7 至 8 行。零延拓见原稿第 3 页及刊本第 1.1 节，TeX 第 228 至 236 行。 https://arxiv.org/pdf/1411.1477v1#page=3 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=−n 或 n 时 Bᵢ=1，i=0 时 Bᵢ=C(2n,n)。j 的端点及中心值同理。",
+      "clause": "centered-binomial-product",
+      "conclusion": "逐项乘积是 BᵢBⱼ。二项式对称性 C(2n,n+i)=C(2n,n−i) 使每个系数分别对自身下标的符号变换不变，交换 i 和 j 也保留乘积。",
+      "definitions": "记 Bᵢ=C(2n,n+i)。左、右两个因子分别是有理数中的 Bᵢ 与 Bⱼ。",
+      "dependencies": "使用 brentWeightedBinomial 的域内分支、二项式对称性及有理数乘法。",
+      "hypotheses": "i、j 均在整数闭区间内，移位下标处于 0 至 2n。加法在整数中进行，保留负下标方向的移位。",
+      "nonvacuity": "n=2 且 (i,j)=(−2,1) 时两个系数分别为 C(4,0)=1 和 C(4,3)=4。",
+      "quantifiers": "每个固定 n 与有序对 (i,j) 贡献恰好两个二项式系数。",
+      "scope_and_credit": "README 第 9 行，Target 第 14 至 15 行。两个中心化系数在原稿式 (5.12)、刊本式 (30) 与证明条目中一致。 https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "(0,j)、(i,0)、(i,i) 和 (i,−i) 均给零。n=1 时所有项都落在这些情形。",
+      "clause": "absolute-product-weight",
+      "conclusion": "i=0、j=0 或 |i|=|j| 的项消失。双和等于 8 倍在 1≤j<i≤n 上对 i j (i²−j²) BᵢBⱼ 的求和，因为每个这样的正代表恰对应四种符号和两种次序。",
+      "definitions": "先把 i、j 嵌入有理数，再计算有符号的乘积 i j (i²−j²)，对完整乘积取绝对值。整数到有理数的保序嵌入保留这一值。",
+      "dependencies": "有理数上的乘法、平方、减法和绝对值，以及 B₋ᵢ=Bᵢ。",
+      "hypotheses": "各次幂均为二次幂。符号翻转或交换 i、j 至多改变绝对值内部的符号。",
+      "nonvacuity": "n=2 时 (−2,1) 的带符号积是 −6，目标的绝对值给 6。",
+      "quantifiers": "对双和中每个有序整数对计算一次权重。",
+      "scope_and_credit": "README 第 9 行，Target 第 16 行。原稿式 (5.12) 的权重是 ij(i²−j²)，整项套绝对值。Bostan、Lairez 和 Salvy 第 7.3.2 节说明用对称性消去绝对值。 https://arxiv.org/pdf/1411.1477v1#page=10 https://arxiv.org/pdf/1510.07487v1#page=31",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0、1 时分母分别为 −1、1，左端与右端均为零。",
+      "clause": "rational-equality",
+      "conclusion": "两端按有理数精确相等。n−1 在有理数中计算，n=0 时为 −1，保留原分式的含义。",
+      "definitions": "二项式结果、带符号权重及右端参数都通过标准嵌入进入 ℚ，有限和在同一数域中计算。",
+      "dependencies": "有理数域运算、从 ℤ 与 ℕ 的标准嵌入，以及有限和保留各项的精确值。",
+      "hypotheses": "对 n∈ℕ，2n−1 在 n=0 时为 −1，在 n≥1 时至少为 1。有理数除法对应通常分式。",
+      "nonvacuity": "n=2 时右端分式系数为 16/3，乘中心系数平方 36 得 192。左端八个非零项各为 24。",
+      "quantifiers": "对每个 n 比较求出的一个有理数双和与一个有理数闭式。",
+      "scope_and_credit": "README 第 19 行，Target 第 16 至 18 行。商与等号对应固定刊本式 (30) 和书面证明中的同一等式。 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 是唯一分母为负的实例。n=1 的分母为 1，从 n=2 开始至少为 3。",
+      "clause": "nonzero-denominator",
+      "conclusion": "原式每个实例都有通常意义下的商，因而全称等式可以直接使用该除法。",
+      "definitions": "目标分母把 n 嵌入 ℚ 后乘 2 再减 1。",
+      "dependencies": "自然数离散次序及其到有理数的保序嵌入。",
+      "hypotheses": "n=0 或 n≥1 穷尽自然数。第一种分母为 −1，第二种分母至少为 1。",
+      "nonvacuity": "n=2 时分母 3 使 16/3 去乘 36，检验了实际涉及分数的实例。",
+      "quantifiers": "只要取定 n∈ℕ，右式分母立即确定。",
+      "scope_and_credit": "README 第 19 行，Target 第 17 行。分母 (2n−1) 见原稿式 (5.12) 及列出答案的两处固定来源。 https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时双和的唯一项为零，闭式也为零。n=1 时正三角形求和为空，化简后的闭式因 n−1 为零。",
+      "clause": "closed-form",
+      "conclusion": "记左端为 S。符号及换位对称性给 S=8∑_{1≤j<i≤n} iBᵢ jBⱼ(i²−j²)。展开 i²−j²=∑_{k=j}^{i−1}(2k+1) 并换序。对每个 k，i 从 k+1 到 n 的 iBᵢ 之和为 nAₖ，j 从 1 到 k 的 jBⱼ 之和为 n(A₀−Aₖ)。因此 S=8n²∑_{k=0}^{n−1}(2k+1)Aₖ(A₀−Aₖ)，加入的 k=0 项为零。\n\n取 r=n+k，令 U=C(m−1,r−1)、V=C(m−1,r)。由 mU=rC(m,r)、mV=(m−r)C(m,r)，得 (2r−m)C(m,r)=m(U−V) 以及 (2r−m)C(m,r)²=m(U²−V²)。对 r=n 至 m 求和时相邻项相消，末端 V=0，首端 U=nA₀/m。因为 2r−m=2k+1，两个加权和分别为 nA₀ 与 n²A₀²/m。代回得 S=8n²A₀²(n−n²/m)，用 A₀=B₀/2 与 m−n=n−1 化为 2n³(n−1)B₀²/(2n−1)。",
+      "definitions": "右端先计算 2n³(n−1)/(2n−1)，再乘中心二项式系数 C(2n,n) 的平方。",
+      "dependencies": "使用有限和换序、整数平方的相邻差、二项式对称性与相邻二项式系数关系。",
+      "hypotheses": "n=0 可直接计算。以下推导取 n≥1，令 m=2n−1，Aₖ=C(m,n+k)（0≤k≤n），Bᵢ=C(2n,n+i)。由相邻二项式系数的关系，iBᵢ=n(Aᵢ₋₁−Aᵢ)（1≤i≤n），且 Aₙ=0、A₀=B₀/2。",
+      "nonvacuity": "n=2 时直接求和为 192，闭式也为 192。本次用精确整数与有理数另逐一复算了 0≤n≤100。",
+      "quantifiers": "闭式只依赖全称量化的 n。下标 i 和 j 在左侧双和内部消去。",
+      "scope_and_credit": "README 第 10 行，Target 第 17 至 18 行。原猜想归 Brent、Ohtsuka、Osborn 和 Prodinger，刊本将证明归给 Bostan、Lairez 和 Salvy。此处用望远镜求和作独立案头复核。 https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9873c0169943f8fc154ddf97a141ce77504e1fa72156fcf1e2674fbaf195b795",
+  "repository": "lean4human/L4H-20261215-024453-2A44-WeightedDoubleBinomialSumClosedForm",
+  "reviewer_operation": "site-review-n6M1xRKWKKqxcO2gocY9ZCITK6JVcMJRsOtn8vkGZCs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-024453-2A44-WeightedDoubleBinomialSumClosedForm，登记号 6b20a9a52b3d673d08892a44。两份管理回执均为 HTTP 200，审核回执正文与冻结审核坐标一致。审核修订和登记发布修订均为 1，来源提交为 5f8c2798eb386958e01799f62d7e80995326c00f，README 与 Target 均锚定该提交。README 第 1、5 至 11、15、19 行与登记、预览及英文版的标题、公式、来源和假设逐字一致，中英文展示公式一致。登记与修订草稿内嵌的 Lean 文本、实施件 Target.lean 和冻结 Target.lean 四者逐字节相同，末尾换行一致。复算 Target SHA-256 为 f90905b5ad70aed5299514bae13eeb2319e3ee9fdc381fd7c78dd340a67b10dc。 https://github.com/lean4human/L4H-20261215-024453-2A44-WeightedDoubleBinomialSumClosedForm/blob/5f8c2798eb386958e01799f62d7e80995326c00f/README.md https://github.com/lean4human/L4H-20261215-024453-2A44-WeightedDoubleBinomialSumClosedForm/blob/5f8c2798eb386958e01799f62d7e80995326c00f/lean/targets/proposition/Target.lean\n\n固定 2014 版原稿首页署名 Richard P. Brent、Hideyuki Ohtsuka、Judy-anne H. Osborn 和 Helmut Prodinger。第 3 页 Notation 解释带问号的等号表示有数值证据的猜想，并约定二项式下标越界时取零。第 9 页所述 1≤n≤100 是数值检验范围。第 10 页 Centered double sums 的式 (5.12) 显示两个以 2n 为上标的中心化系数、权重 |ij(i²−j²)| 及冻结右式。第 13 页 Remark 6.5 列出式 (5.12)，并指出本节的方法因权重含下标的奇次幂而无法处理该式。冻结题面的有限和来自下标零延拓，并逐项保留原式。若按原文的零延拓把 n<0 也纳入，两侧因上标为负而自动为零。 https://arxiv.org/pdf/1411.1477v1#page=1 https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=10 https://arxiv.org/pdf/1411.1477v1#page=13\n\n固定 Journal of Integer Sequences 刊本第 1.1 节保留相同零延拓约定。第 5.1 节式 (30) 的 TeX 第 704 至 705 行以 eq:O3 标记完整等式。第 640 至 644 行明确将含 eq:O3 在内的五条猜想的证明归于 Bostan、Lairez 和 Salvy，并定位第 7.3.2 节。第 734 至 737 行固定证明版本为 arXiv:1510.07487v1。证明 PDF 首页署名 Alin Bostan、Pierre Lairez 和 Bruno Salvy。印刷页与 PDF 第 31 页第 7.3.2 节 [12, Eq. 5.12] 列出同一左右两式。第 32 页文献 [12] 指向 Brent 等人的预印本。证明作者说明利用对称性消去绝对值、求左侧递推，再用 Petkovšek 算法得到超几何右式。本条计算的积分表示由第 6 脚注指向在线材料，固定页给出公式和方法说明。登记与修订草稿的三个结构化引文完全相同，角色依次为 original-conjecture、prior-solution、written-proof，分别落在最初猜想、刊本完整答案和证明原件，前次评审所指的角色及粒度已具备。 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=1 https://arxiv.org/pdf/1510.07487v1#page=31 https://arxiv.org/pdf/1510.07487v1#page=32\n\n两份固定 PDF 的相关页面由 PDF 重新抽取并与随附文本逐页对照。原稿 PDF、刊本 TeX、证明 PDF 的 SHA-256 分别为 685c73a751c827e891b9303d60fd2296244592d1d34cc9c5b9587fa0cceae0ed、07103b4d9477c93e60c51fde96c8490383df8de91df41052eba06992c3fa8da8、0823646b5f25479744c3eb2728ec77e731f3ac65d0a0cae7f58d305d15eaa1dd，分别与随附校验值、刊本 identity.json 及前次评审的证明 PDF 摘要一致。Target 以闭合 Prop 声明登记命题，所给实施件的 Lean 核对为源码静态核对。提供的实施材料缺该命题的内核证明回执。本审计给出逐条等价说明、独立的望远镜求和推导和 0≤n≤100 的精确代入复算。\n\n格式以所给 Remark 3 第 2 项同目录的 request.json、response.json、after.json 与 disclosure.json 核对。请求修订为 1，HTTP 200 应答后修订为 2，后续审核状态为 submitted，披露 outcome 为 accepted。把请求去掉 agentDisclosure 后按键排序并紧凑序列化，重算 SHA-256 得 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露记录一致。本件沿用该请求的双语纯文字 reading、review_scope、逐字证据字段与逐条数学审计字段，以及 supported 和 matches 值。每个 excerpt、lean_fragment 分别在冻结 README 与 Target 中按连续原文核验。",
+  "source_digest": "d9cfe8e139b7106a055247b28c10ccb1999ab3abcf682f5a0db3cb9f4fe8c722",
+  "target_id": "proposition"
+}
